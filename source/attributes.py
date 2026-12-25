@@ -23,17 +23,28 @@ def get_pathparams(rootdirs):
     for rootdir in rootdirs:
         params += [os.path.join(rootdir, '*.*')]
         for v in search_subpath(rootdir):
-            if os.path.isdir(v):
+            if is_link(v):
+                params += [v]
+            elif os.path.isdir(v):
                 params += [v, os.path.join(v, '*.*')]
     return params
 
 
+def is_link(path):
+    return os.path.islink(path) or os.path.isjunction(path)
+
+
 def search_subpath(path):
     retlist = []
-    for f in os.listdir(path):
+    try:
+        names = os.listdir(path)
+    except OSError:
+        return retlist
+    for f in names:
         nextpath = os.path.join(path, f)
         retlist += [nextpath]
-        if os.path.isdir(nextpath):
+        # a link leads out of the folder, or back into it for good
+        if os.path.isdir(nextpath) and not is_link(nextpath):
             retlist += search_subpath(nextpath)
     return retlist
 
@@ -42,7 +53,8 @@ def apply(hide, params, on_progress=None):
     sign = '+' if hide else '-'
     failed = 0
     for index, v in enumerate(params):
-        command = f'attrib {sign}s {sign}h "{v}"'
+        # /l keeps to a link itself, not the file it leads to
+        command = f'attrib {sign}s {sign}h "{v}" /l'
         if subprocess.call(command, shell=True, creationflags=CREATE_NO_WINDOW) != 0:
             failed += 1
         if on_progress is not None:
