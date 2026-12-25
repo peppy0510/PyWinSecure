@@ -7,7 +7,6 @@ email: peppy0510@hotmail.com
 '''
 
 
-import glob
 import os
 import stat
 import subprocess
@@ -29,12 +28,13 @@ def get_pathparams(rootdirs):
     return params
 
 
-def search_subpath(path, pattern='*'):
-    retlist = glob.glob(os.path.join(path, pattern))
+def search_subpath(path):
+    retlist = []
     for f in os.listdir(path):
-        nextlist = os.path.join(path, f)
-        if os.path.isdir(nextlist):
-            retlist += search_subpath(nextlist, pattern)
+        nextpath = os.path.join(path, f)
+        retlist += [nextpath]
+        if os.path.isdir(nextpath):
+            retlist += search_subpath(nextpath)
     return retlist
 
 
