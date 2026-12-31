@@ -12,6 +12,8 @@ import subprocess
 import time
 import wx
 
+import rootcerts  # noqa # https on a Windows just installed
+
 from securebox import SecureBox
 from settingsbox import SettingsBox
 from sidemenu import SideMenu
