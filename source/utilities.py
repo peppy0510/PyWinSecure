@@ -17,7 +17,7 @@ from ctypes import wintypes
 
 
 APP_NAME = 'PyWinSecure'
-APP_VERSION = '0.3.0'
+APP_VERSION = '0.3.1'
 APP_AUTHOR = 'Taehong Kim'
 APP_EMAIL = 'peppy0510@hotmail.com'
 APP_HOME = 'https://github.com/peppy0510/PyWinSecure'
